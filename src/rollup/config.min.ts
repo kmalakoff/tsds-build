@@ -1,11 +1,15 @@
-import resolve from '@rollup/plugin-node-resolve';
+import { nodeResolve } from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 import camelcase from 'lodash.camelcase';
 import path from 'path';
-import externals from 'rollup-plugin-node-externals';
+import type { Plugin } from 'rollup';
+import { nodeExternals } from 'rollup-plugin-node-externals';
 import swc from 'ts-swc-rollup-plugin';
 
 import { globals, input, pkg, tsconfig } from '../lib/rollingOptions.ts';
+
+// @ts-expect-error @rollup/plugin-terser types describe its ES module build as CommonJS
+const minify: Plugin[] = [terser()];
 
 export default {
   input,
@@ -14,8 +18,8 @@ export default {
     format: 'umd',
     name: camelcase(pkg.name),
     sourcemap: true,
-    plugins: [terser()],
+    plugins: minify,
     globals,
   },
-  plugins: [externals({ devDeps: false, builtinsPrefix: 'strip' }), resolve(), swc({ tsconfig })],
+  plugins: [nodeExternals({ devDeps: false, builtinsPrefix: 'strip' }), nodeResolve(), swc({ tsconfig })],
 };
