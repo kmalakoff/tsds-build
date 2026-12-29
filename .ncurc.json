@@ -1,4 +1,4 @@
 {
   "upgrade": true,
-  "reject": ["rollup-plugin-node-externals"]
+  "reject": ["rollup-plugin-node-externals", "rollup"]
 }
