@@ -4,7 +4,7 @@ import path from 'path';
 import { nodeExternals } from 'rollup-plugin-node-externals';
 import swc from 'ts-swc-rollup-plugin';
 
-import { globals, input, pkg, tsconfig } from '../lib/rollingOptions.ts';
+import { globals, input, pkg, tsconfig } from '../lib/rolling-options.ts';
 
 export default {
   input,
